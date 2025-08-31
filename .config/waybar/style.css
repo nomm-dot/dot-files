@@ -1,0 +1,368 @@
+@import 'colors-waybar.css';
+
+* {
+	border: none;
+	border-radius: 10px;
+    font-family: "Intel One Mono" ;
+	font-size: 15px;
+	min-height: 10px;
+}
+
+window#waybar {
+	background: transparent;
+}
+
+window#waybar.hidden {
+	opacity: 0.2;
+}
+
+.modules-center {
+	margin-top: 6px;
+	padding-left: 10px;
+	padding-right: 10px;
+	margin-bottom: 0px;
+	border-radius: 10px;
+  background: transparent;
+}
+
+#cpu {
+	margin-top: 6px;
+	margin-left: 8px;
+	padding-left: 10px;
+	margin-bottom: 0px;
+	padding-right: 10px;
+	border-radius: 10px;
+	transition: none;
+	color: @color0;
+	background: @color2;
+	/*color: #1d2021;*/
+	/*background: #928374;*/
+}
+
+#memory {
+	margin-top: 6px;
+	margin-left: 8px;
+	padding-left: 10px;
+	margin-bottom: 0px;
+	padding-right: 10px;
+	border-radius: 10px;
+	transition: none;
+	color: @color0;
+	background: @color3;
+	/* color: #1d2021; */
+	/* background: #fb4934; */
+}
+
+#temperature {
+	margin-top: 6px;
+	margin-left: 8px;
+	padding-left: 10px;
+	margin-bottom: 0px;
+	padding-right: 10px;
+	border-radius: 10px;
+	transition: none;
+	color: @color0;
+	background: @color4;
+	/* color: #1d2021; */
+	/* background: #b8bb26; */
+}
+
+#bluetooth {
+	margin-top: 6px;
+	margin-left: 8px;
+	padding-left: 10px;
+	padding-right: 10px;
+	margin-bottom: 0px;
+	border-radius: 10px;
+	transition: none;
+	color: @color0;
+	background: @color2;
+	color: #1d2021;
+	background: #458588;
+}
+#tray {
+	margin-top: 6px;
+	margin-left: 8px;
+	padding-left: 10px;
+	margin-bottom: 0px;
+	padding-right: 10px;
+	border-radius: 10px;
+	transition: none;
+	color: @color15;
+	/* color: #B5E8E0; */
+	background: transparent;
+}
+
+#window {
+	margin-top: 0px;
+	padding-left: 10px;
+	padding-right: 10px;
+	border-radius: 10px;
+	transition: none;
+	color: @color15;
+    /* color: #1d2021; */
+	background: transparent;
+}
+
+#workspaces {
+	margin-top: 0px;
+	margin-left: 8px;
+	padding-left: 10px;
+	padding-right: 12px;
+	margin-bottom: 0px;
+	border-radius: 10px;
+	transition: none;
+	color: @color15;
+	/* color: #fbf1c7; */
+	background: transparent;
+}
+
+#custom-media {
+	margin-top: 6px;
+	margin-left: 8px;
+	padding-left: 10px;
+	padding-right: 10px;
+	margin-bottom: 0px;
+	border-radius: 10px;
+	transition: none;
+	color: @color0;
+	background: @color2;
+	color: #1d2021;
+	background: #F2CDCD;
+}
+
+#pulseaudio {
+	margin-top: 6px;
+	margin-left: 8px;
+	padding-left: 10px;
+	padding-right: 10px;
+	margin-bottom: 0px;
+	border-radius: 10px;
+	transition: none;
+	color: @color0;
+	background: @color6;
+	/* color: #1A1826; */
+	/* background: #fabd2f; */
+}
+
+#backlight {
+	margin-top: 6px;
+	margin-left: 8px;
+	padding-left: 10px;
+	padding-right: 10px;
+	margin-bottom: 0px;
+	border-radius: 10px;
+	transition: none;
+	color: @color0;
+	background: @color7;
+	/* color: #1d2021; */
+	/* background: #83a598; */
+}
+
+#network {
+	margin-top: 6px;
+	margin-left: 8px;
+	padding-left: 10px;
+	padding-right: 12px;
+	margin-bottom: 0px;
+	border-radius: 10px;
+	transition: none;
+	color: @color0;
+	background: @color8;
+	/* color: #1d2021; */
+	/* background: #d3869b; */
+}
+
+#battery {
+	margin-top: 6px;
+	margin-left: 8px;
+	padding-left: 10px;
+	padding-right: 12px;
+	margin-bottom: 0px;
+	border-radius: 10px;
+	transition: none;
+	color: @color0;
+	background: @color9;
+	/* color: #1d2021; */
+	/* background: #8ec07c; */
+}
+
+#battery.charging, #battery.plugged {
+	color: @color0;
+	background: @color10;
+	/* color: #1d2021; */
+    /* background-color: #8ec07c; */
+}
+
+#battery.critical:not(.charging) {
+	color: @color0;
+	background: @color10;
+    /* background-color: #fe8019; */
+    /* color: #1d2021; */
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+@keyframes blink {
+    to {
+        background-color: #cc241d;
+        color: @color0;
+    }
+}
+
+#clock {
+	margin-top: 6px;
+	margin-left: 8px;
+	padding-left: 10px;
+	padding-right: 10px;
+	margin-bottom: 0px;
+	border-radius: 10px;
+	transition: none;
+	color: @color0;
+	background: @color11;
+	/* color: #1d2021; */
+	/* background: #ebdbb2; */
+}
+
+#submap {
+	margin-top: 6px;
+	margin-left: 8px;
+	padding-left: 10px;
+	padding-right: 10px;
+	margin-bottom: 0px;
+	border-radius: 10px;
+	transition: none;
+	color: @color0;
+	background: @color2;
+	/* color: #1d2021; */
+	/* background: #ebdbb2; */
+}
+
+#custom-weather {
+	margin-top: 6px;
+	margin-left: 8px;
+	padding-left: 10px;
+	padding-right: 10px;
+	margin-bottom: 0px;
+	border-radius: 10px;
+	transition: none;
+	color: @color0;
+	background: @color2;
+	/* color: #1d2021; */
+	/* background: #928374; */
+}
+
+#custom-launcher {
+	font-size: 24px;
+	margin-top: 6px;
+	margin-left: 8px;
+	padding-left: 10px;
+	padding-right: 5px;
+	border-radius: 10px;
+	transition: none;
+	color: @color0;
+	background: @color2;
+    /* color: #89DCEB; */
+    /* background: #1d2021; */
+}
+
+#custom-power {
+	font-size: 20px;
+	margin-top: 6px;
+	margin-left: 8px;
+	margin-right: 8px;
+	padding-left: 10px;
+	padding-right: 5px;
+	margin-bottom: 0px;
+	border-radius: 10px;
+	transition: none;
+	color: @color0;
+	background: @color2;
+	/* color: #1d2021; */
+	/* background: #F28FAD; */
+}
+
+#custom-wallpaper {
+	margin-top: 6px;
+	margin-left: 8px;
+	padding-left: 10px;
+	padding-right: 10px;
+	margin-bottom: 0px;
+	border-radius: 10px;
+	transition: none;
+	color: @color0;
+	background: @color2;
+	/* color: #1d2021; */
+	/* background: #C9CBFF; */
+}
+
+#custom-updates {
+	margin-top: 6px;
+	margin-left: 8px;
+	padding-left: 10px;
+	padding-right: 10px;
+	margin-bottom: 0px;
+	border-radius: 10px;
+	transition: none;
+	color: @color0;
+	background: @color2;
+	/* color: #1d2021; */
+	/* background: #E8A2AF; */
+}
+
+#tags {
+	margin-top: 6px;
+	margin-left: 12px;
+	font-size: 4px;
+	margin-bottom: 0px;
+	border-radius: 10px;
+	background: #1d2021;
+	transition: none;
+}
+
+#tags button {
+	transition: none;
+	/* color: @color0; */
+	/* background: @color2; */
+	color: #B5E8E0;
+	background: transparent;
+	font-size: 16px;
+	border-radius: 2px;
+}
+
+#tags button.occupied {
+	transition: none;
+	/* color: @color0; */
+	/* background: @color2; */
+	color: #F28FAD;
+	background: transparent;
+	font-size: 4px;
+}
+
+#tags button.focused {
+	/* color: @color0; */
+	/* background: @color2; */
+	color: #ABE9B3;
+    border-top: 2px solid #ABE9B3;
+    border-bottom: 2px solid #ABE9B3;
+}
+
+#tags button:hover {
+	transition: none;
+	box-shadow: inherit;
+	text-shadow: inherit;
+	/* color: @color0; */
+	/* background: @color2; */
+	color: #FAE3B0;
+    border-color: #E8A2AF;
+    color: #E8A2AF;
+}
+
+#tags button.focused:hover {
+	/* color: @color0; */
+	/* background: @color2; */
+    color: #E8A2AF;
+}

@@ -1,0 +1,30 @@
+IMAPAccount Proton
+Host 127.0.0.1
+Port 1143
+User noahmihalik@protonmail.com
+Pass _yqsBTT5QTSVpr8VpW4SHg
+# PassCmd "gpg -q --for-your-eyes-only --no-tty -d ~/.authinfo.gpg | awk 'FNR == 2 {print $8}'"
+# PassCmd "cat ~/.authinfo"
+TLSType STARTTLS
+TLSVersions +1.2
+CertificateFile ~/.config/protonmail/bridge-v3/cert.pem
+
+MaildirStore Proton-local
+Path ~/.mail/
+Inbox ~/.mail/Inbox/
+SubFolders Verbatim
+
+IMAPStore Proton-remote
+Account Proton
+
+Channel Proton
+Far :Proton-remote:
+Near :Proton-local:
+Patterns "Inbox" "Archive" "Trash" "Spam" "Drafts" "Sent"
+CopyArrivalDate yes
+Create Both
+Expunge Both
+SyncState *
+
+# Group protonmail
+# Channel inbox

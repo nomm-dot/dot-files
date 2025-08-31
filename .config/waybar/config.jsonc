@@ -1,0 +1,264 @@
+// -*- mode: jsonc -*-
+{
+    // "layer": "top", // Waybar at top layer
+    // "position": "bottom", // Waybar position (top|bottom|left|right)
+    "height": 36, // Waybar height (to be removed for auto height)
+    // "width": 1280, // Waybar width
+    "spacing": 1, // Gaps between modules (4px)
+    // Choose the order of the modules
+    "modules-left": [
+        "cpu",
+        "memory",
+        "temperature",
+//        "bluetooth",
+        "tray",
+        "hyprland/submap"
+
+    ],
+    "modules-center": [
+//        "hyprland/window",
+//        "hyprland/workspaces",
+        "wlr/taskbar"
+    ],
+    "modules-right": [
+        "custom/media",
+        "mpd",
+        "custom/weather",
+        "pulseaudio",
+        "network",
+        "backlight",
+        "keyboard-state",
+        "battery",
+        "clock"
+    ],
+
+//   MODULES CONFIGURATION
+
+"hyprland/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "warp-on-scroll": false,
+        "format": "{icon}",
+        "format-icons": {
+             "active": "",
+             "default": "",
+             "special": "󰺕"
+        }
+    },
+
+"hyprland/window": {
+        "format": "{title}",
+     },
+
+"wlr/taskbar": {
+        "format": "{icon}",
+        "icon-size": 20,
+        "tooltip": true,
+        "tooltip-format": "{title}",
+        "on-click": "activate",
+        "on-click-middle": "close"
+        },
+
+"hyprland/submap": {
+        "format": "{} 󰌌",
+        "max-length": 20,
+        "tooltip": false
+    },
+
+"mpd": {
+        "format": "{stateIcon} {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}{artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S}) ⸨{songPosition}|{queueLength}⸩ {volume}% ",
+        "format-disconnected": "Disconnected ",
+        "format-stopped": "{consumeIcon}{randomIcon}{repeatIcon}{singleIcon}Stopped ",
+        "unknown-tag": "N/A",
+        "interval": 5,
+        "consume-icons": {
+            "on": " "
+        },
+        "random-icons": {
+            "off": "<span color=\"#f53c3c\"></span> ",
+            "on": " "
+        },
+        "repeat-icons": {
+            "on": " "
+        },
+        "single-icons": {
+            "on": "1 "
+        },
+        "state-icons": {
+            "paused": "",
+            "playing": ""
+        },
+
+        "tooltip-format": "MPD (connected)",
+        "tooltip-format-disconnected": "MPD (disconnected)"
+    },
+
+"tray": {
+        // "icon-size": 20,
+        "spacing": 10
+    },
+
+"clock": {
+            "timezone": "America/New_York",
+            "format": "{:%A, %B %d, %Y (%I:%M)} 󰃶",
+            "format-alt": "{:%I:%M} ",
+            "tooltip-format": "<tt><small>{calendar}</small></tt>",
+            "calendar": {
+                        "mode"          : "year",
+                        "mode-mon-col"  : 3,
+                        "weeks-pos"     : "right",
+                        "on-scroll"     : 1,
+                        "format": {
+                                  "months":     "<span color='#ffead3'><b>{}</b></span>",
+                                  "days":       "<span color='#ecc6d9'><b>{}</b></span>",
+                                  "weeks":      "<span color='#99ffdd'><b>W{}</b></span>",
+                                  "weekdays":   "<span color='#ffcc66'><b>{}</b></span>",
+                                  "today":      "<span color='#ff6699'><b><u>{}</u></b></span>"
+                                  }
+                        },
+            "actions":  {
+                        "on-click-right": "mode",
+                        "on-click-forward": "tz_up",
+                        "on-click-backward": "tz_down",
+                        "on-scroll-up": "shift_up",
+                        "on-scroll-down": "shift_down"
+                        }
+    },
+
+"cpu": {
+        "format": "{usage}% ",
+    },
+
+"memory": {
+        "format": "{}% 󰘚"
+    },
+
+"temperature": {
+        // "thermal-zone": 2,
+        // "hwmon-path": ["/sys/class/hwmon/hwmon2/temp1_input", "/sys/class/thermal/cooling_device0/temp"],
+        //"critical-threshold": 80,
+        // "format-critical": "{temperatureF}°F 󱣖",
+        "format": "{temperatureF}°F 󱩱",
+    },
+
+"bluetooth": {
+"format": " {status}",
+"format-connected": " {device_alias}",
+"format-connected-battery": " {device_alias} {device_battery_percentage}%",
+// "format-device-preference": [ "device1", "device2" ], // preference list deciding the displayed device
+"tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
+"tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
+"tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+"tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%"
+    },
+
+"backlight": {
+        // "device": "acpi_video1",
+        "format": "{percent}% {icon}",
+        "format-icons": ["", "", "", "", "", "", "", "", ""]
+    },
+
+"battery": {
+        "states": {
+            // "good": 95,
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{capacity}% {icon}",
+        "format-full": "{capacity}% {icon}",
+        "format-charging": "{capacity}% ",
+        "format-plugged": "{capacity}% ",
+        "format-alt": "{time} {icon}",
+        // "format-good": "", // An empty format will hide the module
+        // "format-full": "",
+        "format-icons": ["", "", "", "", ""]
+    },
+
+"power-profiles-daemon": {
+      "format": "{icon}",
+      "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+      "tooltip": true,
+      "format-icons": {
+        "default": "",
+        "performance": "",
+        "balanced": "",
+        "power-saver": ""
+      }
+    },
+
+"network": {
+        // "interface": "wlp2*", // (Optional) To force the use of this interface
+        "format-wifi": "{signalStrength}% {icon}",
+        "format-icons": ["󰤟", "󰤢", "󰤥", "󰤨"],
+        "format-ethernet": "",
+        "format-linked": "{ifname} (No IP) ",
+        "format-disconnected": "󰤫",
+        "format-disabled": "󰤮",
+
+        "tooltip-format-wifi": "
+{essid} {frequency} MHz
+{signaldBm} dBm
+{bandwidthUpBits} Up
+{bandwidthDownBits} Down
+{bandwidthTotalBits} Total",
+
+        "tooltip-format-ethernet": "
+{ifname} via {gwaddr}
+{ipaddr}/{cidr}
+{signaldBm} dBm
+{bandwidthUpBits} Up
+{bandwidthDownBits} Down
+{bandwidthTotalBits} Total",
+
+        "tooltip-format-disconnected": "Disconnected",
+
+        "tooltip-format-disabled": "Disabled",
+
+        // "format-wifi": "{essid} ({signalStrength}%) 󰖩",
+        // "tooltip-format": "{ifname} via {gwaddr} ",
+        // "tooltip-format": "{ifname} via {gwaddr}/n{essid}",
+        // "format-disconnected": "Disconnected 󱚵",
+        // "format-alt": "{ifname}: {ipaddr}/{cidr}"
+    },
+
+"pulseaudio": {
+        // "scroll-step": 1, // %, can be a float
+        "format": "{volume}% {icon} {format_source}",
+        "format-bluetooth": "{volume}% {icon} {format_source}",
+        "format-bluetooth-muted": "󰸈 {icon} {format_source}",
+        "format-muted": "󰸈 {format_source}",
+        "format-source": "{volume}% ",
+        "format-source-muted": "",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": ["", "", ""]
+        },
+        "on-click": "pavucontrol"
+    },
+
+"custom/media": {
+        "format": "{icon} {}",
+        "return-type": "json",
+        "max-length": 40,
+        "format-icons": {
+            "spotify": "",
+            "default": ""
+        },
+        "escape": true,
+        "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null" // Script in resources folder
+        // "exec": "$HOME/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" // Filter player based on name
+    },
+
+"custom/weather": {
+    "format": "{}°",
+    "tooltip": true,
+    "interval": 3600,
+    "exec": "wttrbar --fahrenheit --mph --ampm --hide-conditions",
+    "return-type": "json"
+    },
+}
